@@ -1,11 +1,4 @@
-CFLAGS = -O2 -march=native -mtune=native -pipe \
-         -fno-plt -fomit-frame-pointer \
-         -fstack-protector-strong -D_FORTIFY_SOURCE=2 \
-         -ffunction-sections -fdata-sections
-
-LDFLAGS = -Wl,-O1,--as-needed,--gc-sections
-
-_VERSION = 0.8-dev
+_VERSION = 0.10-dev
 VERSION  = `git describe --tags --dirty 2>/dev/null || echo $(_VERSION)`
 
 PKG_CONFIG = pkg-config
@@ -15,29 +8,27 @@ PREFIX = /usr/local
 MANDIR = $(PREFIX)/share/man
 DATADIR = $(PREFIX)/share
 
-WLR_INCS = `$(PKG_CONFIG) --cflags wlroots-0.21`
-WLR_LIBS = `$(PKG_CONFIG) --libs wlroots-0.21`
+CFLAGS = -O2 -march=native -mtune=native -pipe \
+         -fno-plt -fomit-frame-pointer \
+         -fstack-protector-strong -D_FORTIFY_SOURCE=2 \
+         -ffunction-sections -fdata-sections -flto -DWLR_USE_UNSTABLE \
+         -g0
 
-# Allow using an alternative wlroots installation
-# This has to have all the includes required by wlroots, e.g:
-# Assuming wlroots git repo is "${PWD}/wlroots" and you only ran "meson setup build && ninja -C build"
-#WLR_INCS = -I/usr/include/pixman-1 -I/usr/include/elogind -I/usr/include/libdrm \
-#	-I$(PWD)/wlroots/include
-# Set -rpath to avoid using the wrong library.
-#WLR_LIBS = -Wl,-rpath,$(PWD)/wlroots/build -L$(PWD)/wlroots/build -lwlroots-0.21
-
-# Assuming you ran "meson setup --prefix ${PWD}/0.21 build && ninja -C build install"
-#WLR_INCS = -I/usr/include/pixman-1 -I/usr/include/elogind -I/usr/include/libdrm \
-#	-I$(PWD)/wlroots/0.21/include/wlroots-0.21
-#WLR_LIBS = -Wl,-rpath,$(PWD)/wlroots/0.21/lib64 -L$(PWD)/wlroots/0.21/lib64 -lwlroots-0.21
-
-XWAYLAND =
-XLIBS =
 # Uncomment to build XWayland support
-XWAYLAND = -DXWAYLAND
-XLIBS = xcb xcb-icccm
+#XWAYLAND = -DXWAYLAND
+
+# Uncomment to build the X11 backend into wlroots
+#X11_BACKEND = -DX11_BACKEND
+
+# Uncomment to build the Vulkan renderer into wlroots
+#VULKAN = -DVULKAN
+
+# Uncomment to enable the workspaces (ext-workspace-v1) protocol
+WORKSPACES = -DWORKSPACES
 
 # dwl itself only uses C99 features, but wlroots' headers use anonymous unions (C11).
-# To avoid warnings about them, we do not use -std=c99 and instead of using the
-# gmake default 'CC=c99', we use cc.
 CC = cc
+PKG_CONFIG ?= pkg-config
+PREFIX ?= /usr/local
+MANDIR ?= $(PREFIX)/share/man
+DATADIR ?= $(PREFIX)/share

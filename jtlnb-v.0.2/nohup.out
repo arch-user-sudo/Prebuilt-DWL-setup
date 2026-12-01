@@ -1,0 +1,4 @@
+ err: config.c:1436: /home/lynch/.config/fuzzel/fuzzel.ini:8: [main].icon-theme: syntax error: key/value pair has no value
+Terminated                 fuzzel
+ err: config.c:1436: /home/lynch/.config/fuzzel/fuzzel.ini:8: [main].icon-theme: syntax error: key/value pair has no value
+Terminated                 fuzzel

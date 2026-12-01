@@ -1,0 +1,44 @@
+.TH JTHUB 1 jthub
+.SH NAME
+jthub \- white-on-transparent Wayland HUD
+.SH SYNOPSIS
+.B jthub
+.SH DESCRIPTION
+.B jthub
+is a Wayland overlay HUD drawn in the style of an Android lock screen:
+a large clock with the date underneath, and solid usage bars for CPU,
+memory and GPU activity.  The background is fully transparent and all
+glyphs and bars are rendered in plain white.
+.PP
+The composition is a wlr-layer-shell overlay surface sized to the
+output and given an empty input region, so pointers and clicks pass
+straight through to the desktop below.  dwl, sway, hyprland and other
+wlroots-based compositors are supported.
+.PP
+Modules are polled on independent schedules and only the changed
+regions of the surface are re-rasterized and blitted, so the HUD
+stays idle between ticks.
+.SH CONFIGURATION
+Configuration is compile-time, dwl-style: edit
+.B config.h
+(a copy of
+.BR config.def.h )
+and rebuild.  Layout, fonts, colours, update intervals and the set of
+active modules are all declared there.
+.SH KEYBOARD SHORTCUTS
+None.  The HUD never takes keyboard focus and never intercepts input.
+.SH FILES
+.TP
+.I /proc/stat
+CPU utilisation deltas
+.TP
+.I /proc/meminfo
+memory utilisation (slstatus/htop formula:
+used = total - free - buffers - cached - sreclaimable + shmem)
+.SH BUGS
+The GPU module currently renders a synthetic sine wave as a stand-in
+until a per-vendor sysfs reader is wired in.
+.SH SEE ALSO
+.BR dwl (1),
+.BR sway (1),
+.BR slstatus (1)
