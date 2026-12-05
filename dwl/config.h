@@ -115,6 +115,7 @@ static const enum libinput_config_tap_button_map button_map = LIBINPUT_CONFIG_TA
 /* commands */
 static const char *termcmd[] = { "footclient", NULL };
 static const char *menucmd[] = { "fuzzel", NULL };
+static const char *filecmd[] = { "jtfiles", NULL };
 
 /* startup programs: each entry is run like a spawn keybinding */
 static const Arg startup[] = {
@@ -122,13 +123,15 @@ SHCMD("gentoo-pipewire-launcher"),
 
 	SHCMD("foot --server"),
 	SHCMD("jtlnb"),
-	SHCMD("jthub"),
+	SHCMD("jtpolkit"),
+	SHCMD("jtportal"),
 		{ .v = NULL },
 };
 
 static const Key keys[] = {
 	/* modifier                  key                  function          argument */
 	{ MODKEY,                    XKB_KEY_space,           spawn,            {.v = menucmd} },
+	{ MODKEY,                    XKB_KEY_e,   	        spawn,            {.v = filecmd} },
 	{ MODKEY,			XKB_KEY_Return,      spawn,            {.v = termcmd} },
 	{ MODKEY,                    XKB_KEY_j,           focusstack,       {.i = +1} },
 	{ MODKEY,                    XKB_KEY_k,           focusstack,       {.i = -1} },
